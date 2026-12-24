@@ -10,8 +10,8 @@ from datetime import date
 GLYPHS = "01アイウエオカキクケコサシスセソ<>{}/=+;"
 COLORS = ["#0e4429", "#006d32", "#26a641", "#39d353"]  # GitHub's green levels
 HEAD = "#d7ffe4"
-COL_W, LINE, FONT = 16, 15, 13
-TOP, RAIN_H, LABEL_H = 0, 200, 22
+COL_W, LINE, FONT = 16, 13, 12
+TOP, RAIN_H, LABEL_H = 0, 140, 20
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -48,25 +48,31 @@ def build(total, weeks, seed=2026):
         x = COL_W * 0.6 + i * COL_W
         v = s / top
         if s == 0:
-            color, length, dur = COLORS[0], rng.randint(3, 5), rng.uniform(9, 13)
+            color, length, dur = COLORS[0], rng.randint(3, 5), rng.uniform(16, 22)
         else:
             lvl = 1 + min(2, int(v * 3))
-            color, length, dur = COLORS[lvl], 6 + round(v * 12), rng.uniform(5.5, 7.5) - v * 3
+            color, length, dur = COLORS[lvl], 6 + round(v * 12), rng.uniform(10, 13) - v * 3
         (bright if s > 0 else out).append(stream(rng, x, length, color, dur, rng.uniform(0, dur), s > 0))
         if v > 0.4:  # busiest weeks get an extra bright stream
-            d3 = rng.uniform(4, 6.5) - v * 1.5
+            d3 = rng.uniform(9, 12) - v * 1.5
             bright.append(stream(rng, x, 5 + round(v * 8), COLORS[3], d3, rng.uniform(0, d3), True))
         # a second, fainter stream in every column keeps the whole width moving
-        d2 = rng.uniform(8, 14)
+        d2 = rng.uniform(15, 22)
         out.append(stream(rng, x, rng.randint(3, 6), COLORS[0] if s == 0 else COLORS[1], d2, rng.uniform(0, d2), False))
 
-    labels = []
-    last = None
+    # one label per month, evenly spaced; skip a leftover month of under 3 weeks at the start
+    starts, last = [], None
     for i, w in enumerate(weeks):
         m = date.fromisoformat(w[0]["date"]).month
-        if m != last and i < len(weeks) - 2:
-            labels.append(f'<text x="{COL_W*0.6 + i*COL_W}" y="{RAIN_H + 15}" class="m">{MONTHS[m-1]}</text>')
+        if m != last:
+            starts.append((i, m))
             last = m
+    if len(starts) > 1 and starts[1][0] - starts[0][0] < 3:
+        starts = starts[1:]
+    starts = starts[:12]
+    x0 = COL_W * 0.6 + starts[0][0] * COL_W
+    step = (width - COL_W - x0) / len(starts)
+    labels = [f'<text x="{x0 + k*step:.0f}" y="{RAIN_H + 15}" class="m">{MONTHS[m-1]}</text>' for k, (_, m) in enumerate(starts)]
 
     travel = RAIN_H + 20 * LINE
     css = f"""
