@@ -4,7 +4,6 @@
 
 I build web, mobile and desktop applications, along with the APIs and databases behind them.
 
-- 🎓 Master's degree in Computer Science (Networks and Multimedia), University of Mohamed El Bachir El Ibrahimi, Bordj Bou Arreridj
 - 🔨 Working on backend development, API design and database management
 - 📱 Building mobile apps with Flutter, Kotlin and React Native
 - 🤖 Interested in AI-based recommendation systems
