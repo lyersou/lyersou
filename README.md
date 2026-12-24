@@ -4,11 +4,12 @@
 
 ### Software Developer | Full-Stack, Mobile & Desktop
 
-I build web, mobile and desktop applications, along with the APIs, databases and infrastructure behind them.
+I build web, mobile and desktop applications, along with the APIs and databases behind them.
 
 - 🎓 Master's degree in Computer Science (Networks and Multimedia), University of Mohamed El Bachir El Ibrahimi, Bordj Bou Arreridj
 - 🔨 Working on backend development, API design and database management
-- 🤖 Interested in AI-based recommendation systems, DevOps and infrastructure
+- 📱 Building mobile apps with Flutter, Kotlin and React Native
+- 🤖 Interested in AI-based recommendation systems
 - 🌱 Always learning by building practical projects
 
 ## 🖥️ Tech Stack:
