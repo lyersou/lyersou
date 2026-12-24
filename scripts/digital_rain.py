@@ -7,7 +7,7 @@ user { contributionsCollection { contributionCalendar { totalContributions weeks
 import json, random, sys
 from datetime import date
 
-GLYPHS = "01アイウエオカキクケコサシスセソ<>{}/=+;"
+GLYPHS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン"
 COLORS = ["#0e4429", "#26a641", "#39d353", "#5cff7a"]  # dark to bright green
 HEAD = "#ffffff"
 COL_W, LINE, FONT = 16, 13, 12
