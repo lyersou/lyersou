@@ -55,51 +55,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  generate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions: {} # third-party generators get no repository access
-    steps:
-      - name: Generate stats card
-        uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&theme=tokyonight&show_icons=true&hide_rank=true&hide_border=true&disable_animations=true&include_all_commits=true&card_width=415
-          path: dist/stats.svg
-          token: ${{ github.token }}
-          fail_on_error: "true"
-
-      - name: Generate top languages card
-        uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&theme=tokyonight&layout=compact&langs_count=8&hide_border=true&disable_animations=true&card_width=415
-          path: dist/top-langs.svg
-          token: ${{ github.token }}
-          fail_on_error: "true"
-
-      # The languages card's height depends on the language count, so pad it to match.
-      - name: Match card heights
-        run: |
-          h=$(grep -oPm1 'viewBox="0 0 \d+ \K\d+' dist/stats.svg)
-          sed -i -E "0,/height=\"[0-9]+\"/s//height=\"$h\"/; 0,/viewBox=\"0 0 ([0-9]+) [0-9]+\"/s//viewBox=\"0 0 \1 $h\"/" dist/top-langs.svg
-          grep -qE "viewBox=\"0 0 [0-9]+ $h\"" dist/top-langs.svg
-
-      - name: Check generated files
-        run: |
-          for f in stats top-langs; do
-            grep -q "<svg" "dist/$f.svg"
-          done
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: profile-assets
-          path: dist/*.svg
-          if-no-files-found: error
-          retention-days: 1
-
   publish:
-    needs: [rain, generate]
+    needs: rain
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -107,8 +64,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: profile-*
-          merge-multiple: true
+          name: profile-rain
           path: dist
 
       - name: Publish to output branch
