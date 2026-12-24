@@ -1,4 +1,4 @@
-# Hi 👋! I'm Ilyes Ouarem
+# Hi👋! I'm Ilyes Ouarem
 
 ### Software Developer | Full-Stack, Web, Mobile & Desktop
 
