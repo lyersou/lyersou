@@ -39,26 +39,17 @@ def escape(ch):
 
 def build(total, weeks, seed=2026):
     rng = random.Random(seed)
-    sums = [sum(d["contributionCount"] for d in w) for w in weeks]
-    top = max(sums) or 1
     width = len(weeks) * COL_W + COL_W
     height = RAIN_H + LABEL_H
     out, bright = [], []
-    for i, s in enumerate(sums):
+    # every week gets the same kind of rain, so the whole width is evenly lively
+    for i in range(len(weeks)):
         x = COL_W * 0.6 + i * COL_W
-        v = s / top
-        if s == 0:
-            color, length, dur = COLORS[0], rng.randint(3, 5), rng.uniform(16, 22)
-        else:
-            lvl = 1 + min(2, int(v * 3))
-            color, length, dur = COLORS[lvl], 6 + round(v * 12), rng.uniform(10, 13) - v * 3
-        (bright if s > 0 else out).append(stream(rng, x, length, color, dur, rng.uniform(0, dur), s > 0))
-        if v > 0.4:  # busiest weeks get an extra bright stream
-            d3 = rng.uniform(9, 12) - v * 1.5
-            bright.append(stream(rng, x, 5 + round(v * 8), COLORS[3], d3, rng.uniform(0, d3), True))
-        # a second, fainter stream in every column keeps the whole width moving
-        d2 = rng.uniform(15, 22)
-        out.append(stream(rng, x, rng.randint(3, 6), COLORS[0] if s == 0 else COLORS[1], d2, rng.uniform(0, d2), False))
+        dur = rng.uniform(9, 13)
+        bright.append(stream(rng, x, rng.randint(8, 15), COLORS[rng.choice([2, 3])], dur, rng.uniform(0, dur), True))
+        # a second, fainter stream in every column fills the gaps
+        d2 = rng.uniform(14, 20)
+        out.append(stream(rng, x, rng.randint(4, 7), COLORS[1], d2, rng.uniform(0, d2), False))
 
     # one label per month, evenly spaced; skip a leftover month of under 3 weeks at the start
     starts, last = [], None
