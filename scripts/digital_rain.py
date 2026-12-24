@@ -8,6 +8,9 @@ import json, random, sys
 from datetime import date
 
 GLYPHS = "01アイウエオカキクケコサシスセソ<>{}/=+;"
+# show only katakana: each symbol is drawn as its own katakana. Picking from the unchanged
+# GLYPHS keeps the random numbers, and so the layout of the rain, the same as before.
+KATAKANA = dict(zip("01<>{}/=+;", "タチツテトナニヌネノ"))
 COLORS = ["#0e4429", "#006d32", "#26a641", "#39d353"]  # GitHub's green levels
 HEAD = "#d7ffe4"
 COL_W, LINE, FONT = 16, 13, 12
@@ -28,7 +31,7 @@ def stream(rng, x, length, color, dur, delay, bright):
         is_head = i == length - 1
         op = 1 if is_head else 0.15 + 0.85 * (i + 1) / length
         fill = HEAD if (is_head and bright) else color
-        spans.append(f'<tspan x="{x}" dy="{LINE}" fill="{fill}" fill-opacity="{op:.2f}">{escape(rng.choice(GLYPHS))}</tspan>')
+        spans.append(f'<tspan x="{x}" dy="{LINE}" fill="{fill}" fill-opacity="{op:.2f}">{escape(KATAKANA.get(c := rng.choice(GLYPHS), c))}</tspan>')
     y0 = -(length + 1) * LINE
     return f'<text class="s" y="{y0}" style="animation-duration:{dur:.2f}s;animation-delay:-{delay:.2f}s">{"".join(spans)}</text>'
 
