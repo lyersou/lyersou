@@ -8,8 +8,8 @@ import json, random, sys
 from datetime import date
 
 GLYPHS = "01アイウエオカキクケコサシスセソ<>{}/=+;"
-COLORS = ["#0e4429", "#006d32", "#26a641", "#39d353"]  # GitHub's green levels
-HEAD = "#d7ffe4"
+COLORS = ["#0e4429", "#26a641", "#39d353", "#5cff7a"]  # dark to bright green
+HEAD = "#ffffff"
 COL_W, LINE, FONT = 16, 13, 12
 TOP, RAIN_H, LABEL_H = 0, 140, 20
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -26,7 +26,7 @@ def stream(rng, x, length, color, dur, delay, bright):
     spans = []
     for i in range(length):
         is_head = i == length - 1
-        op = 1 if is_head else 0.15 + 0.85 * (i + 1) / length
+        op = 1 if is_head else 0.4 + 0.6 * (i + 1) / length
         fill = HEAD if (is_head and bright) else color
         spans.append(f'<tspan x="{x}" dy="{LINE}" fill="{fill}" fill-opacity="{op:.2f}">{escape(rng.choice(GLYPHS))}</tspan>')
     y0 = -(length + 1) * LINE
@@ -46,7 +46,7 @@ def build(total, weeks, seed=2026):
     for i in range(len(weeks)):
         x = COL_W * 0.6 + i * COL_W
         dur = rng.uniform(9, 13)
-        bright.append(stream(rng, x, rng.randint(8, 15), COLORS[rng.choice([2, 3])], dur, rng.uniform(0, dur), True))
+        bright.append(stream(rng, x, rng.randint(8, 15), COLORS[rng.choice([2, 3, 3])], dur, rng.uniform(0, dur), True))
         # a second, fainter stream in every column fills the gaps
         d2 = rng.uniform(14, 20)
         out.append(stream(rng, x, rng.randint(4, 7), COLORS[1], d2, rng.uniform(0, d2), False))
@@ -76,7 +76,7 @@ def build(total, weeks, seed=2026):
             f'<title>Digital rain made from {total} GitHub contributions in the last year</title>'
             f'<style>{css}</style><rect width="{width}" height="{height}" fill="#0d1117"/>'
             f'<clipPath id="r"><rect width="{width}" height="{RAIN_H}"/></clipPath>'
-            f'<filter id="g" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            f'<filter id="g" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
             f'<g clip-path="url(#r)">{"".join(out)}<g filter="url(#g)">{"".join(bright)}</g></g>{"".join(labels)}</svg>')
 
 
