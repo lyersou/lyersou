@@ -10,7 +10,6 @@ I build web, mobile and desktop applications, along with the APIs and databases 
 - 🔨 Working on backend development, API design and database management
 - 📱 Building mobile apps with Flutter, Kotlin and React Native
 - 🤖 Interested in AI-based recommendation systems
-- 🌱 Always learning by building practical projects
 
 ## 🖥️ Tech Stack:
 
