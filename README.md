@@ -1,7 +1,5 @@
 # Hello World 👋! I'm ILYES OUAREM
 
-<img alt="Profile views" src="https://komarev.com/ghpvc/?username=lyersou&amp;style=for-the-badge&amp;color=7aa2f7&amp;label=Profile+views">
-
 ### Software Developer | Full-Stack, Mobile & Desktop
 
 I build web, mobile and desktop applications, along with the APIs and databases behind them.
