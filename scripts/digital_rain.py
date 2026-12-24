@@ -53,6 +53,9 @@ def build(total, weeks, seed=2026):
             lvl = 1 + min(2, int(v * 3))
             color, length, dur = COLORS[lvl], 6 + round(v * 12), rng.uniform(10, 13) - v * 3
         (bright if s > 0 else out).append(stream(rng, x, length, color, dur, rng.uniform(0, dur), s > 0))
+        if v > 0.4:  # busiest weeks get an extra bright stream
+            d3 = rng.uniform(9, 12) - v * 1.5
+            bright.append(stream(rng, x, 5 + round(v * 8), COLORS[3], d3, rng.uniform(0, d3), True))
         # a second, fainter stream in every column keeps the whole width moving
         d2 = rng.uniform(15, 22)
         out.append(stream(rng, x, rng.randint(3, 6), COLORS[0] if s == 0 else COLORS[1], d2, rng.uniform(0, d2), False))
