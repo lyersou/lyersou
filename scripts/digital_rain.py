@@ -7,7 +7,7 @@ user { contributionsCollection { contributionCalendar { totalContributions weeks
 import json, random, sys
 from datetime import date
 
-GLYPHS = "アイウエオカキクケコサシスセソ"
+GLYPHS = "01アイウエオカキクケコサシスセソ<>{}/=+;"
 COLORS = ["#0e4429", "#006d32", "#26a641", "#39d353"]  # GitHub's green levels
 HEAD = "#d7ffe4"
 COL_W, LINE, FONT = 16, 13, 12
