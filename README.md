@@ -59,11 +59,4 @@ I build web, mobile and desktop applications, along with the APIs, databases and
   <img alt="Systems Administration" src="https://img.shields.io/badge/Systems%20Administration-9ECE6A?style=for-the-badge">
 </p>
 
-## 📊 GitHub Statistics:
-
-<p>
-  <img align="top" width="49%" alt="GitHub stats: stars, commits, pull requests and issues" src="https://raw.githubusercontent.com/lyersou/lyersou/output/stats.svg">
-  <img align="top" width="49%" alt="Most used languages" src="https://raw.githubusercontent.com/lyersou/lyersou/output/top-langs.svg">
-</p>
-
 <img width="100%" alt="Pac-Man eating my GitHub contribution calendar while ghosts give chase" src="https://raw.githubusercontent.com/lyersou/lyersou/output/pacman-contribution-graph-dark.svg">
