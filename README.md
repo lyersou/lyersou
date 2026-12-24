@@ -1,6 +1,6 @@
 # Hi👋! I'm Ilyes Ouarem
 
-### Software Developer | Full-Stack, Web, Mobile
+### Software Developer | Full-Stack, Web & Mobile
 
 I build web, mobile and desktop applications, along with the APIs and databases behind them.
 
