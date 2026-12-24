@@ -1,4 +1,4 @@
-# Hello World 👋! I'm Ilyes OUAREM
+# Hello World 👋! I'm ILYES OUAREM
 
 <img alt="Profile views" src="https://komarev.com/ghpvc/?username=lyersou&amp;style=for-the-badge&amp;color=7aa2f7&amp;label=Profile+views">
 
