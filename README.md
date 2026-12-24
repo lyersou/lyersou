@@ -1,6 +1,6 @@
 # Hello World 👋! I'm ILYES OUAREM
 
-### Software Developer | Full-Stack, Mobile & Desktop
+### Software Developer | Full-Stack, Web, Mobile & Desktop
 
 I build web, mobile and desktop applications, along with the APIs and databases behind them.
 
