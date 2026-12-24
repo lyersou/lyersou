@@ -57,4 +57,4 @@ I build web, mobile and desktop applications, along with the APIs and databases 
   <img alt="Systems Administration" src="https://img.shields.io/badge/Systems%20Administration-9ECE6A?style=for-the-badge">
 </p>
 
-<img width="100%" alt="Pac-Man eating my GitHub contribution calendar while ghosts give chase" src="https://raw.githubusercontent.com/lyersou/lyersou/output/pacman-contribution-graph-dark.svg">
+<img width="100%" alt="Digital rain made from my GitHub contribution calendar: brighter streams are busier weeks" src="https://raw.githubusercontent.com/lyersou/lyersou/output/digital-rain.svg">
