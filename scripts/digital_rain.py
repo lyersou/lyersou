@@ -59,9 +59,12 @@ def build(total, weeks, seed=2026):
         if v > 0.4:  # draw and discard the old extra stream: it doubled busy columns, but skipping
             d3 = rng.uniform(9, 12) - v * 1.5  # its random numbers would reshuffle the rest of the rain
             stream(rng, x, 5 + round(v * 8), COLORS[3], d3, rng.uniform(0, d3), True)
-        # a second, fainter stream in every column keeps the whole width moving
+        # a second, fainter stream keeps quiet columns moving; in busy columns it would cross the
+        # bright stream, so it is drawn (to keep the random numbers) but not shown
         d2 = rng.uniform(15, 22)
-        out.append(stream(rng, x, rng.randint(3, 6), COLORS[0] if s == 0 else COLORS[1], d2, rng.uniform(0, d2), False))
+        faint = stream(rng, x, rng.randint(3, 6), COLORS[0] if s == 0 else COLORS[1], d2, rng.uniform(0, d2), False)
+        if s == 0:
+            out.append(faint)
 
     # one label per month, evenly spaced; skip a leftover month of under 3 weeks at the start
     starts, last = [], None
