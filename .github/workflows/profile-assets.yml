@@ -1,0 +1,81 @@
+name: Update profile assets
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/profile-assets.yml]
+
+permissions: {}
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {} # third-party generators get no repository access
+    steps:
+      - name: Generate Pac-Man contribution animation
+        uses: abozanona/pacman-contribution-graph@7332e1de7903ab780c3692a4127a59cc13872daa # v5.3.2
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: pacman
+
+      - name: Generate stats card
+        uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&theme=tokyonight&show_icons=true&hide_rank=true&hide_border=true&disable_animations=true&include_all_commits=true&card_width=420
+          path: dist/stats.svg
+          token: ${{ github.token }}
+          fail_on_error: "true"
+
+      - name: Generate top languages card
+        uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&theme=tokyonight&layout=compact&langs_count=8&hide_border=true&disable_animations=true&card_width=380
+          path: dist/top-langs.svg
+          token: ${{ github.token }}
+          fail_on_error: "true"
+
+      - name: Check generated files
+        run: |
+          for f in pacman-contribution-graph-dark stats top-langs; do
+            grep -q "<svg" "dist/$f.svg"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-assets
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # push to the output branch
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-assets
+          path: dist
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: true # normal commits, never a force push
+          jekyll: false
+          commit_message: Update profile assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
